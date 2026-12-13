@@ -57,7 +57,7 @@ export default async function TransactionDetailPage({
     >
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
-          <div className="card space-y-4 p-6">
+          <div className="card-catalog space-y-4 border-t-4 border-t-pine p-6">
             <div className="flex flex-wrap items-center gap-2">
               <StatusBadge status={tx.status} />
               {late && <LateFlag />}
@@ -137,32 +137,36 @@ export default async function TransactionDetailPage({
           </div>
         </div>
 
-        <aside className="card p-6">
+        <aside className="card-catalog p-6">
           <h2 className="section-title">Garis Waktu</h2>
           <ol className="relative mt-4 space-y-5 before:absolute before:bottom-3 before:left-3 before:top-3 before:w-0.5 before:bg-pine-border/40">
-            {timeline.map((step, idx) => (
-              <li key={idx} className="relative flex items-start gap-3">
-                <span
-                  className={`relative z-10 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
-                    step.done
-                      ? "border-pine bg-pine text-white shadow-xs"
-                      : "border-pine-border bg-white text-pine-soft"
-                  }`}
-                >
-                  {step.done ? (
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                  ) : (
-                    <Circle className="h-2.5 w-2.5" aria-hidden="true" />
-                  )}
-                </span>
-                <div>
-                  <p className={`text-sm font-semibold ${step.done ? "text-pine" : "text-pine-soft"}`}>
-                    {step.label}
-                  </p>
-                  <p className="muted text-xs">{step.date}</p>
-                </div>
-              </li>
-            ))}
+            {timeline.map((step, idx) => {
+              const isLatestDone =
+                step.done && (idx === timeline.length - 1 || !timeline[idx + 1]?.done);
+              return (
+                <li key={idx} className="relative flex items-start gap-3">
+                  <span
+                    className={`relative z-10 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+                      step.done
+                        ? `border-pine bg-pine text-white shadow-xs ${isLatestDone ? "pulse-badge" : ""}`
+                        : "border-pine-border bg-white text-pine-soft"
+                    }`}
+                  >
+                    {step.done ? (
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <Circle className="h-2.5 w-2.5" aria-hidden="true" />
+                    )}
+                  </span>
+                  <div>
+                    <p className={`text-sm font-semibold ${step.done ? "text-pine" : "text-pine-soft"}`}>
+                      {step.label}
+                    </p>
+                    <p className="muted text-xs">{step.date}</p>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </aside>
       </div>

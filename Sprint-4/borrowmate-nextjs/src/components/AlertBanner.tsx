@@ -14,13 +14,13 @@ export function AlertBanner({ variant = "info", message }: AlertBannerProps) {
       : "alert-info";
 
   return (
-    <div className={`alert ${cls}`} role={variant === "error" ? "alert" : "status"}>
+    <div className={`alert pop-in ${cls}`} role={variant === "error" ? "alert" : "status"}>
       {variant === "success" ? (
-        <CheckCircle className="h-6 w-6 shrink-0" aria-hidden="true" />
+        <CheckCircle className="h-6 w-6 shrink-0 text-pine" aria-hidden="true" />
       ) : variant === "error" ? (
-        <AlertTriangle className="h-6 w-6 shrink-0" aria-hidden="true" />
+        <AlertTriangle className="h-6 w-6 shrink-0 text-pine" aria-hidden="true" />
       ) : (
-        <Info className="h-6 w-6 shrink-0" aria-hidden="true" />
+        <Info className="h-6 w-6 shrink-0 text-lake-dark" aria-hidden="true" />
       )}
       <p className="font-medium">{message}</p>
     </div>

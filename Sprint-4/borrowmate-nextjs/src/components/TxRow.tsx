@@ -15,9 +15,9 @@ export function TxRow({ tx, viewerId }: { tx: Transaction; viewerId: string }) {
   const late = isTransactionLate(tx.status, tx.end_date, tx.returned_at);
 
   return (
-    <article className="card lift group flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center">
+    <article className="card-catalog lift group flex flex-col justify-between gap-4 border-l-4 border-l-pine/70 p-4 transition-colors sm:flex-row sm:items-center">
       <div className="flex items-start gap-4">
-        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-pine/15 bg-mist">
+        <div className="img-sheen h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-pine/15 bg-mist">
           {cover ? (
             <img
               src={cover.public_url}
@@ -54,7 +54,7 @@ export function TxRow({ tx, viewerId }: { tx: Transaction; viewerId: string }) {
       <div className="flex shrink-0 items-center gap-2">
         <Link href={`/transaksi/${tx.id}`} className="btn btn-secondary group-hover:bg-mist">
           Detail
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
         </Link>
       </div>
     </article>
