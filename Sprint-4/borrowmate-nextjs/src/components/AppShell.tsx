@@ -32,9 +32,9 @@ export function AppShell({ user, unreadCount, active, hero, children }: AppShell
         <div className="container-page flex min-h-16 items-center gap-4 lg:gap-6">
           <Link
             href="/"
-            className="flex min-h-11 items-center gap-2 rounded-lg font-serif text-xl font-bold text-white"
+            className="group flex min-h-11 items-center gap-2.5 rounded-lg font-serif text-xl font-bold text-white"
           >
-            <Box className="float-soft h-7 w-7 text-sage" aria-hidden="true" />
+            <Box className="float-soft h-7 w-7 text-sage transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105" aria-hidden="true" />
             <span>BorrowMate</span>
           </Link>
 
@@ -120,13 +120,20 @@ export function AppShell({ user, unreadCount, active, hero, children }: AppShell
         {children}
       </main>
 
-      <footer className="on-dark mt-6 bg-pine-deep pb-24 pt-8 text-mist lg:pb-8">
-        <div className="container-page flex flex-col items-start justify-between gap-2 text-sm sm:flex-row sm:items-center">
-          <p className="flex items-center gap-2 font-serif text-base font-bold text-white">
-            <Box className="h-5 w-5" aria-hidden="true" />
-            BorrowMate
+      <footer className="on-dark relative mt-10 overflow-hidden border-t-4 border-sage/70 bg-pine-deep pb-24 pt-8 text-mist lg:pb-8">
+        <div className="container-page flex flex-col items-start justify-between gap-3 text-sm sm:flex-row sm:items-center">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-sage/40 bg-pine text-sage">
+              <Box className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="font-serif text-base font-bold text-white">BorrowMate</p>
+              <p className="text-xs text-mist/80">Sirkulasi barang antar mahasiswa kampus</p>
+            </div>
+          </div>
+          <p className="rounded-full border border-sage/30 bg-pine/60 px-3.5 py-1 text-xs text-mist/90">
+            Pinjam &amp; pinjamkan dengan aman · Next.js + Supabase
           </p>
-          <p>Pinjam dan pinjamkan barang antar mahasiswa. Next.js + Supabase.</p>
         </div>
       </footer>
 

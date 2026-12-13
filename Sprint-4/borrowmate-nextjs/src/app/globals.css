@@ -19,12 +19,13 @@
   --color-status-selesai: #B7D0C2;
   --color-status-tutup: #F8E4D9;
 
-  --font-serif: Georgia, "Times New Roman", serif;
-  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --ease-soft: cubic-bezier(.22, .8, .24, 1);
-  --shadow-card: 0 1px 2px rgba(31, 58, 50, .08), 0 10px 28px -14px rgba(31, 58, 50, .38);
-  --shadow-lift: 0 4px 10px rgba(31, 58, 50, .10), 0 20px 40px -14px rgba(31, 58, 50, .42);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --shadow-card: 0 1px 2px rgba(31, 58, 50, .07), 0 12px 28px -14px rgba(31, 58, 50, .32);
+  --shadow-lift: 0 6px 14px rgba(31, 58, 50, .10), 0 22px 42px -14px rgba(31, 58, 50, .38);
 }
 
 @layer base {
@@ -52,11 +53,26 @@
   .section-title { @apply font-serif text-xl font-bold leading-snug text-pine; }
   .muted { @apply text-pine-soft; }
 
-  /* ---------- Latar dekoratif (blob lembut) ---------- */
+  /* ---------- Latar dekoratif (blob lembut + ornamen kampus) ---------- */
   .bg-decor { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .bg-decor::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .bg-ornament-arc {
+    position: absolute;
+    right: -7rem;
+    bottom: -7rem;
+    width: 26rem;
+    height: 26rem;
+    color: rgba(46, 74, 66, .12);
+  }
   .blob { position: absolute; display: block; border-radius: 9999px; }
-  .blob-1 { top: -12%; left: -8%; width: 34rem; height: 34rem; background: radial-gradient(closest-side, rgba(157, 184, 170, .28), transparent); }
-  .blob-2 { top: 18%; right: -10%; width: 38rem; height: 38rem; background: radial-gradient(closest-side, rgba(143, 176, 194, .28), transparent); }
+  .blob-1 { top: -12%; left: -8%; width: 34rem; height: 34rem; background: radial-gradient(closest-side, rgba(157, 184, 170, .32), transparent); }
+  .blob-2 { top: 18%; right: -10%; width: 38rem; height: 38rem; background: radial-gradient(closest-side, rgba(143, 176, 194, .30), transparent); }
   .blob-3 { bottom: -18%; left: 22%; width: 36rem; height: 36rem; background: radial-gradient(closest-side, rgba(248, 228, 217, .92), transparent); }
 
   /* ---------- Hero (kepala halaman gelap dengan pola geometris halus) ---------- */
@@ -108,8 +124,36 @@
   .field-error { @apply mt-1.5 flex items-start gap-1.5 text-sm font-semibold text-pine; }
 
   .card { @apply rounded-2xl border border-pine/20 bg-white/95 backdrop-blur-[2px]; box-shadow: var(--shadow-card); }
+  .card-catalog { @apply relative rounded-2xl border border-pine/20 bg-white/95 backdrop-blur-[2px]; box-shadow: var(--shadow-card); }
+  .card-catalog::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 14px;
+    height: 14px;
+    border-top: 2px solid rgba(157, 184, 170, .65);
+    border-right: 2px solid rgba(157, 184, 170, .65);
+    border-top-right-radius: 6px;
+    pointer-events: none;
+    transition: transform .25s var(--ease-spring), border-color .25s;
+  }
+  .card-catalog:hover::after {
+    transform: translate(2px, -2px);
+    border-color: var(--color-pine);
+  }
+  .img-sheen { position: relative; overflow: hidden; }
+  .img-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .32) 48%, transparent 66%);
+    transform: translateX(-130%);
+    pointer-events: none;
+  }
+  .status-dot { @apply relative inline-block h-2 w-2 rounded-full bg-pine; }
   .badge { @apply inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-0.5 text-sm font-semibold text-pine; }
-  .tag { @apply inline-flex items-center gap-1 rounded-md border-2 px-2 py-0.5 text-sm font-medium text-pine; }
+  .tag { @apply inline-flex items-center gap-1.5 rounded-md border-2 px-2.5 py-0.5 text-sm font-medium text-pine; }
 
   .alert { @apply flex items-start gap-3 rounded-xl border-2 px-4 py-3 text-base text-pine; box-shadow: var(--shadow-card); }
   .alert-success { @apply border-pine-border bg-white; }
@@ -151,7 +195,26 @@
   }
   @keyframes float-y {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes sway-slow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(2.5deg); }
+  }
+  @keyframes pop-in {
+    0% { opacity: 0; transform: scale(.94) translateY(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes sheen-sweep {
+    0% { transform: translateX(-130%); }
+    100% { transform: translateX(130%); }
+  }
+  @keyframes ping-dot {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(46, 74, 66, .45); }
+    60% { box-shadow: 0 0 0 5px rgba(46, 74, 66, 0); }
+  }
+  @keyframes dash-flow {
+    to { stroke-dashoffset: -32; }
   }
   @keyframes pulse-ring {
     0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(157, 184, 170, .6); }
@@ -161,6 +224,7 @@
   .blob-1 { animation: drift-a 24s ease-in-out infinite alternate; }
   .blob-2 { animation: drift-b 28s ease-in-out infinite alternate; }
   .blob-3 { animation: drift-a 32s ease-in-out infinite alternate-reverse; }
+  .bg-ornament-arc { animation: sway-slow 18s ease-in-out infinite; }
 
   .hero-inner > * { animation: rise .65s var(--ease-soft) both; }
   .hero-inner > *:nth-child(2) { animation-delay: .08s; }
@@ -181,19 +245,27 @@
   .stagger > *:nth-child(6) { animation-delay: .36s; }
   .stagger > *:nth-child(n+7) { animation-delay: .42s; }
 
-  .alert { animation: rise .4s var(--ease-soft) both; }
+  .alert { animation: pop-in .4s var(--ease-spring) both; }
+  .pop-in { animation: pop-in .45s var(--ease-spring) both; }
   .float-soft { animation: float-y 4.5s ease-in-out infinite; }
+  .sway-soft { animation: sway-slow 6.5s ease-in-out infinite; }
+  .dash-animate { animation: dash-flow 3.2s linear infinite; }
   .pulse-badge { animation: pulse-ring 2.6s ease-in-out infinite; }
+  .status-dot { animation: ping-dot 2.2s ease-in-out infinite; }
 
-  .lift { transition: transform .3s var(--ease-soft), box-shadow .3s var(--ease-soft), border-color .25s var(--ease-soft); }
-  .lift:hover, .lift:focus-within { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: var(--color-pine-border); }
+  .group:hover .img-sheen::after { animation: sheen-sweep .85s var(--ease-soft) both; }
 
-  .btn:hover { transform: translateY(-1px); }
+  .lift { transition: transform .32s var(--ease-spring), box-shadow .3s var(--ease-soft), border-color .25s var(--ease-soft); }
+  .lift:hover, .lift:focus-within { transform: translateY(-5px); box-shadow: var(--shadow-lift); border-color: var(--color-pine-border); }
+
+  .btn { transition: background-color .2s var(--ease-soft), color .2s, border-color .2s, box-shadow .25s var(--ease-soft), transform .25s var(--ease-spring); }
+  .btn:hover { transform: translateY(-2px); }
   .btn-primary:hover { box-shadow: 0 10px 22px -10px rgba(31, 58, 50, .7); }
-  .btn:active { transform: translateY(1px) scale(.985); }
+  .btn:active { transform: translateY(1px) scale(.975); }
   .btn-disabled, .btn-disabled:hover, .btn-disabled:active { transform: none; box-shadow: none; }
-  .pill:hover { transform: translateY(-1px); }
-  .pill:active { transform: scale(.97); }
+  .pill { transition: background-color .2s, transform .25s var(--ease-spring), box-shadow .2s var(--ease-soft); }
+  .pill:hover { transform: translateY(-1.5px); }
+  .pill:active { transform: scale(.96); }
 
   @view-transition { navigation: auto; }
   ::view-transition-old(root) { animation: fade-in .18s ease reverse both; }

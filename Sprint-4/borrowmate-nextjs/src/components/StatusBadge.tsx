@@ -40,8 +40,10 @@ export function StatusBadge({ status }: { status: TransactionStatus }) {
     icon: "info",
     css: "bg-white border-pine",
   };
+  const isActive = status === "diajukan" || status === "dipinjam" || status === "menunggu_pengembalian";
   return (
-    <span className={`badge ${info.css}`}>
+    <span className={`badge transition-transform duration-200 hover:scale-[1.02] ${info.css}`}>
+      {isActive && <span className="status-dot" aria-hidden="true" />}
       <BadgeIcon name={info.icon} />
       <span className="sr-only">Status: </span>
       {info.label}

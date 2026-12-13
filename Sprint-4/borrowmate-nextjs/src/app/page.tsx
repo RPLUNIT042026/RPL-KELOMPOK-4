@@ -43,7 +43,7 @@ export default async function CatalogPage({
         />
       }
     >
-      <form method="GET" action="/" className="card mb-6 grid gap-3 p-4 md:grid-cols-12">
+      <form method="GET" action="/" className="card-catalog mb-6 grid gap-3 border-t-4 border-t-sage p-4 md:grid-cols-12">
         <div className="md:col-span-5">
           <label htmlFor="q" className="sr-only">
             Cari barang
@@ -120,11 +120,19 @@ export default async function CatalogPage({
           actionLabel={hasFilter ? "Lihat semua barang" : "Tambah barang"}
         />
       ) : (
-        <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item) => (
-            <ItemCard key={item.id} item={item} viewerId={user.id} />
-          ))}
-        </div>
+        <>
+          <div className="mb-4 flex items-center justify-between text-sm text-pine-soft">
+            <span>
+              Menampilkan <strong className="text-pine">{items.length}</strong> barang
+              {hasFilter ? " sesuai filter" : " di katalog kampus"}
+            </span>
+          </div>
+          <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((item) => (
+              <ItemCard key={item.id} item={item} viewerId={user.id} />
+            ))}
+          </div>
+        </>
       )}
     </AppShell>
   );

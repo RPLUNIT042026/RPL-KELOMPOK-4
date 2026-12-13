@@ -9,10 +9,10 @@ export function ItemCard({ item, viewerId }: { item: Item; viewerId: string }) {
   const ownerName = item.owner?.full_name || item.owner?.username || "Mahasiswa";
 
   return (
-    <article className="card lift group flex flex-col overflow-hidden">
+    <article className="card-catalog lift group flex flex-col overflow-hidden">
       <Link
         href={`/barang/${item.id}`}
-        className="relative block aspect-[4/3] w-full overflow-hidden bg-mist"
+        className="img-sheen relative block aspect-[4/3] w-full overflow-hidden bg-mist"
       >
         {cover ? (
           <img
@@ -22,10 +22,10 @@ export function ItemCard({ item, viewerId }: { item: Item; viewerId: string }) {
           />
         ) : (
           <div className="photo-ph h-full w-full">
-            <ImageIcon className="h-10 w-10 transition-transform duration-300 group-hover:scale-110" aria-hidden="true" />
+            <ImageIcon className="h-10 w-10 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3" aria-hidden="true" />
           </div>
         )}
-        <span className="absolute left-3 top-3 rounded-full border border-pine/20 bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-pine shadow-sm backdrop-blur-xs">
+        <span className="absolute left-3 top-3 rounded-full border border-pine/20 bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-pine shadow-sm backdrop-blur-xs transition-transform duration-200 group-hover:-translate-y-0.5">
           {item.category?.name ?? "Umum"}
         </span>
       </Link>
@@ -35,7 +35,10 @@ export function ItemCard({ item, viewerId }: { item: Item; viewerId: string }) {
           {item.on_loan ? (
             <span className="tag border-pine bg-sand">Sedang dipinjam</span>
           ) : (
-            <span className="tag border-pine-border bg-status-selesai">Tersedia</span>
+            <span className="tag border-pine-border bg-status-selesai">
+              <span className="status-dot" aria-hidden="true" />
+              Tersedia
+            </span>
           )}
           {isOwner && <span className="tag border-lake-dark bg-white">Milik Anda</span>}
         </div>
