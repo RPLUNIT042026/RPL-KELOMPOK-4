@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { AlertBanner } from "@/components/AlertBanner";
+import { useToast } from "@/components/ToastProvider";
 import type { ActionButton } from "@/lib/domain/workflow";
 
 export function TransactionActionsClient({
@@ -18,6 +19,7 @@ export function TransactionActionsClient({
   canReview: boolean;
 }) {
   const router = useRouter();
+  const toast = useToast();
   const [reason, setReason] = useState("");
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; text: string } | null>(
     null
@@ -40,10 +42,13 @@ export function TransactionActionsClient({
       });
       const data = await res.json();
       if (!res.ok) {
-        setFeedback({ type: "error", text: data.error ?? "Gagal memproses aksi." });
+        const msg = data.error ?? "Gagal memproses aksi.";
+        setFeedback({ type: "error", text: msg });
+        toast.error(msg);
         return;
       }
       setFeedback({ type: "success", text: data.message });
+      toast.success(data.message || "Status transaksi diperbarui.");
       router.refresh();
     } finally {
       setLoading(false);

@@ -4,10 +4,12 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { LogOut } from "lucide-react";
 import { AlertBanner } from "@/components/AlertBanner";
+import { useToast } from "@/components/ToastProvider";
 import type { Profile } from "@/lib/domain/types";
 
 export function ProfileForm({ profile }: { profile: Profile }) {
   const router = useRouter();
+  const toast = useToast();
   const [fullName, setFullName] = useState(profile.full_name);
   const [email, setEmail] = useState(profile.email);
   const [phoneNumber, setPhoneNumber] = useState(profile.phone_number);
@@ -32,10 +34,13 @@ export function ProfileForm({ profile }: { profile: Profile }) {
       });
       const data = await res.json();
       if (!res.ok) {
-        setErrors(data.errors ?? { form: data.error ?? "Gagal memperbarui profil." });
+        const errMsg = data.error ?? "Gagal memperbarui profil.";
+        setErrors(data.errors ?? { form: errMsg });
+        toast.error(errMsg);
         return;
       }
       setSuccess(data.message);
+      toast.success(data.message || "Profil berhasil diperbarui.");
       router.refresh();
     } finally {
       setLoading(false);

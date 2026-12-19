@@ -5,15 +5,18 @@ import { useState } from "react";
 import { Bell, CheckCheck } from "lucide-react";
 import { fmtDatetime } from "@/lib/domain/dates";
 import type { NotificationItem } from "@/lib/domain/types";
+import { useToast } from "@/components/ToastProvider";
 
 export function NotificationsClient({ items }: { items: NotificationItem[] }) {
   const router = useRouter();
+  const toast = useToast();
   const [loading, setLoading] = useState(false);
 
   async function markAllRead() {
     setLoading(true);
     try {
-      await fetch("/api/notifications/read-all", { method: "POST" });
+      const res = await fetch("/api/notifications/read-all", { method: "POST" });
+      if (res.ok) toast.success("Semua notifikasi ditandai sudah dibaca.");
       router.refresh();
     } finally {
       setLoading(false);

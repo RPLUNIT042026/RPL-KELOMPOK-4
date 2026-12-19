@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { NextResponse } from "next/server";
 import type { Profile } from "@/lib/domain/types";
@@ -7,11 +8,14 @@ export function displayName(profile: Pick<Profile, "full_name" | "username">): s
   return profile.full_name || profile.username;
 }
 
-export async function getSessionProfile(): Promise<Profile | null> {
+export const getSessionProfile = cache(async (): Promise<Profile | null> => {
   const supabase = await createServerSupabase();
+  // Middleware already validates & refreshes the session via getUser().
+  // Reading getSession() here avoids a duplicate external Auth HTTP round-trip on every page load.
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
+  const user = session?.user;
   if (!user) return null;
 
   const { data: profile } = await supabase
@@ -22,7 +26,7 @@ export async function getSessionProfile(): Promise<Profile | null> {
 
   if (!profile || !profile.is_active) return null;
   return profile as Profile;
-}
+});
 
 export async function requirePageUser(): Promise<Profile> {
   const profile = await getSessionProfile();
@@ -39,13 +43,27 @@ export async function requirePageAdmin(): Promise<Profile> {
 export async function requireApiUser(): Promise<
   { profile: Profile; error?: never } | { profile?: never; error: NextResponse }
 > {
-  const profile = await getSessionProfile();
-  if (!profile) {
+  const supabase = await createServerSupabase();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
     return {
       error: NextResponse.json({ error: "Silakan masuk terlebih dahulu." }, { status: 401 }),
     };
   }
-  return { profile };
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("*")
+    .eq("id", user.id)
+    .single();
+
+  if (!profile || !profile.is_active) {
+    return {
+      error: NextResponse.json({ error: "Silakan masuk terlebih dahulu." }, { status: 401 }),
+    };
+  }
+  return { profile: profile as Profile };
 }
 
 export async function requireApiAdmin(): Promise<

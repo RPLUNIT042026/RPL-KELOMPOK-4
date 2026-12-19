@@ -40,7 +40,7 @@ export function StatusBadge({ status }: { status: TransactionStatus }) {
     icon: "info",
     css: "bg-white border-pine",
   };
-  const isActive = status === "diajukan" || status === "dipinjam" || status === "menunggu_pengembalian";
+  const isActive = status === "diajukan" || status === "dipinjam" || status === "menunggu_konfirmasi";
   return (
     <span className={`badge transition-transform duration-200 hover:scale-[1.02] ${info.css}`}>
       {isActive && <span className="status-dot" aria-hidden="true" />}

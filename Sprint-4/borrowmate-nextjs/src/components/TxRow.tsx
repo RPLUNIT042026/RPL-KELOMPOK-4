@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Calendar, Image as ImageIcon } from "lucide-react";
+import { ArrowUpRight, Calendar, Image as ImageIcon } from "lucide-react";
 import { fmtPeriod, isTransactionLate } from "@/lib/domain/dates";
 import type { Transaction } from "@/lib/domain/types";
 import { getCoverImage } from "@/lib/services/queries";
@@ -12,12 +12,16 @@ export function TxRow({ tx, viewerId }: { tx: Transaction; viewerId: string }) {
   const counterparty = isOwner
     ? tx.borrower?.full_name || tx.borrower?.username || "Peminjam"
     : item?.owner?.full_name || item?.owner?.username || "Pemilik";
+  const initial = counterparty[0]?.toUpperCase() || "U";
   const late = isTransactionLate(tx.status, tx.end_date, tx.returned_at);
 
   return (
-    <article className="card-catalog lift group flex flex-col justify-between gap-4 border-l-4 border-l-pine/70 p-4 transition-colors sm:flex-row sm:items-center">
+    <article className="card-catalog lift group relative flex flex-col justify-between gap-4 overflow-hidden p-4 transition-all duration-300 hover:border-sage/70 sm:flex-row sm:items-center sm:p-5">
       <div className="flex items-start gap-4">
-        <div className="img-sheen h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-pine/15 bg-mist">
+        <Link
+          href={`/transaksi/${tx.id}`}
+          className="img-sheen h-18 w-18 shrink-0 overflow-hidden rounded-2xl border border-pine/10 bg-mist shadow-2xs ring-1 ring-inset ring-black/5"
+        >
           {cover ? (
             <img
               src={cover.public_url}
@@ -29,32 +33,45 @@ export function TxRow({ tx, viewerId }: { tx: Transaction; viewerId: string }) {
               <ImageIcon className="h-6 w-6" aria-hidden="true" />
             </div>
           )}
-        </div>
+        </Link>
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge status={tx.status} />
             {late && <LateFlag />}
           </div>
-          <h2 className="mt-1.5 font-serif text-lg font-bold text-pine">
-            <Link href={`/transaksi/${tx.id}`} className="hover:underline">
+          <h2 className="mt-2 font-serif text-lg font-bold tracking-tight text-pine">
+            <Link
+              href={`/transaksi/${tx.id}`}
+              className="decoration-sage/80 decoration-2 underline-offset-4 hover:underline"
+            >
               {item?.title ?? `Transaksi #${tx.id}`}
             </Link>
           </h2>
-          <p className="muted mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-            <span className="inline-flex items-center gap-1">
-              <Calendar className="h-4 w-4 text-pine" aria-hidden="true" />
+          <div className="muted mt-1.5 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-mist/80 px-2.5 py-1 font-medium text-pine">
+              <Calendar className="h-3.5 w-3.5 text-pine" aria-hidden="true" />
               {fmtPeriod(tx.start_date, tx.end_date)}
             </span>
-            <span>
-              {isOwner ? "Peminjam:" : "Pemilik:"} <strong className="text-pine">{counterparty}</strong>
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-mist/50 px-2.5 py-1">
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-pine text-[9px] font-bold text-white">
+                {initial}
+              </span>
+              <span>{isOwner ? "Peminjam:" : "Pemilik:"}</span>
+              <strong className="font-semibold text-pine">{counterparty}</strong>
             </span>
-          </p>
+          </div>
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-2">
-        <Link href={`/transaksi/${tx.id}`} className="btn btn-secondary group-hover:bg-mist">
+        <Link
+          href={`/transaksi/${tx.id}`}
+          className="btn btn-secondary rounded-full px-4 text-sm group-hover:border-pine group-hover:bg-pine group-hover:text-white"
+        >
           Detail
-          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+          <ArrowUpRight
+            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
         </Link>
       </div>
     </article>

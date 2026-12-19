@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { Plus, Search } from "lucide-react";
+import { Plus, Search, SlidersHorizontal } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { EmptyState } from "@/components/EmptyState";
 import { Hero } from "@/components/Hero";
 import { ItemCard } from "@/components/ItemCard";
+import { OnboardingGuide } from "@/components/OnboardingGuide";
 import { requirePageUser } from "@/lib/services/auth";
 import { getCatalogData, getUnreadNotificationCount } from "@/lib/services/queries";
 
@@ -32,8 +33,10 @@ export default async function CatalogPage({
       active="katalog"
       hero={
         <Hero
+          eyebrow="Sirkulasi Kampus"
           title="Katalog Barang"
-          subtitle="Temukan barang yang sedang ditawarkan oleh sesama mahasiswa."
+          subtitle="Temukan perlengkapan kuliah, kamera, hingga alat praktikum yang sedang ditawarkan oleh sesama mahasiswa."
+          show3D
           actions={
             <Link href="/barang-saya/tambah" className="btn btn-sand">
               <Plus className="h-5 w-5" aria-hidden="true" />
@@ -43,7 +46,13 @@ export default async function CatalogPage({
         />
       }
     >
-      <form method="GET" action="/" className="card-catalog mb-6 grid gap-3 border-t-4 border-t-sage p-4 md:grid-cols-12">
+      <OnboardingGuide />
+
+      <form
+        method="GET"
+        action="/"
+        className="glass-panel mb-6 grid gap-3 p-4 md:grid-cols-12 md:items-center"
+      >
         <div className="md:col-span-5">
           <label htmlFor="q" className="sr-only">
             Cari barang
@@ -84,20 +93,21 @@ export default async function CatalogPage({
         </div>
 
         <div className="flex items-center md:col-span-2">
-          <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-pine">
+          <label className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-pine-border/50 bg-white/80 px-3 text-sm font-medium text-pine transition-colors hover:bg-white">
             <input
               type="checkbox"
               name="tersedia"
               value="1"
               defaultChecked={onlyAvailable}
-              className="h-5 w-5 accent-pine"
+              className="h-4 w-4 accent-pine"
             />
-            Hanya tersedia
+            <span>Hanya tersedia</span>
           </label>
         </div>
 
         <div className="flex gap-2 md:col-span-2">
           <button type="submit" className="btn btn-primary w-full">
+            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
             Cari
           </button>
           {hasFilter && (
@@ -121,13 +131,13 @@ export default async function CatalogPage({
         />
       ) : (
         <>
-          <div className="mb-4 flex items-center justify-between text-sm text-pine-soft">
-            <span>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 text-sm text-pine-soft">
+            <span className="inline-flex items-center gap-2 rounded-full border border-pine-border/30 bg-white/75 px-3.5 py-1 backdrop-blur-xs">
               Menampilkan <strong className="text-pine">{items.length}</strong> barang
               {hasFilter ? " sesuai filter" : " di katalog kampus"}
             </span>
           </div>
-          <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item) => (
               <ItemCard key={item.id} item={item} viewerId={user.id} />
             ))}

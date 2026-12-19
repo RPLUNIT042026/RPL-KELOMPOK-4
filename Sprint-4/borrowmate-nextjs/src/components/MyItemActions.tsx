@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Pencil, Trash2 } from "lucide-react";
+import { useToast } from "@/components/ToastProvider";
 
 export function MyItemActions({
   itemId,
@@ -15,12 +16,18 @@ export function MyItemActions({
   canDelete: boolean;
 }) {
   const router = useRouter();
+  const toast = useToast();
   const [loading, setLoading] = useState(false);
 
   async function handleToggle() {
     setLoading(true);
     try {
-      await fetch(`/api/items/${itemId}/toggle`, { method: "POST" });
+      const res = await fetch(`/api/items/${itemId}/toggle`, { method: "POST" });
+      if (res.ok) {
+        toast.success(isAvailable ? "Barang disembunyikan dari katalog." : "Barang ditampilkan di katalog.");
+      } else {
+        toast.error("Gagal mengubah status barang.");
+      }
       router.refresh();
     } finally {
       setLoading(false);
@@ -34,9 +41,10 @@ export function MyItemActions({
       const res = await fetch(`/api/items/${itemId}`, { method: "DELETE" });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        window.alert(data.error ?? "Gagal menghapus barang.");
+        toast.error(data.error ?? "Gagal menghapus barang.");
         return;
       }
+      toast.success("Barang berhasil dihapus.");
       router.refresh();
     } finally {
       setLoading(false);

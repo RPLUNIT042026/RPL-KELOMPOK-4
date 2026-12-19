@@ -52,14 +52,15 @@ export default async function ItemDetailPage({
         <div className="space-y-4 lg:col-span-2">
           <div className="card overflow-hidden">
             {item.images && item.images.length > 0 ? (
-              <div className="grid gap-2 p-3 sm:grid-cols-2">
+              <div className="grid gap-3 p-3 sm:grid-cols-2">
                 {item.images.map((img) => (
-                  <img
-                    key={img.id}
-                    src={img.public_url}
-                    alt={img.caption || item.title}
-                    className="aspect-[4/3] w-full rounded-xl object-cover"
-                  />
+                  <div key={img.id} className="overflow-hidden rounded-xl bg-mist">
+                    <img
+                      src={img.public_url}
+                      alt={img.caption || item.title}
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105"
+                    />
+                  </div>
                 ))}
               </div>
             ) : (
@@ -87,7 +88,7 @@ export default async function ItemDetailPage({
           </div>
         </div>
 
-        <aside className="space-y-4">
+        <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <div className="card space-y-4 p-6">
             <div className="flex flex-wrap gap-2">
               <span className="tag border-pine-border bg-mist">{item.condition}</span>

@@ -9,8 +9,8 @@ interface EmptyStateProps {
 
 export function EmptyState({ title, description, actionHref, actionLabel }: EmptyStateProps) {
   return (
-    <div className="card-catalog pop-in relative overflow-hidden p-8 text-center sm:p-12">
-      <div className="sway-soft mx-auto mb-5 flex h-24 w-24 items-center justify-center rounded-3xl border-2 border-dashed border-pine-border bg-mist/70">
+    <div className="glass-panel pop-in relative overflow-hidden p-8 text-center sm:p-12">
+      <div className="sway-soft mx-auto mb-5 flex h-24 w-24 items-center justify-center rounded-3xl border border-pine-border/35 bg-gradient-to-br from-white to-mist shadow-lg shadow-pine/10">
         <svg
           aria-hidden="true"
           viewBox="0 0 80 80"
@@ -43,8 +43,8 @@ export function EmptyState({ title, description, actionHref, actionLabel }: Empt
           <circle cx="58" cy="24" r="5" fill="#F8E4D9" stroke="currentColor" strokeWidth="1.8" />
         </svg>
       </div>
-      <h2 className="section-title">{title}</h2>
-      <p className="muted mx-auto mt-1.5 max-w-md">{description}</p>
+      <h2 className="section-title text-2xl">{title}</h2>
+      <p className="muted mx-auto mt-2 max-w-md text-sm leading-relaxed">{description}</p>
       {actionHref && actionLabel && (
         <div className="mt-6">
           <Link href={actionHref} className="btn btn-primary">

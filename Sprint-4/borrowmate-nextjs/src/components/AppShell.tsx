@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { Bell, Box, Home, Inbox, List, User } from "lucide-react";
+import { Bell, Box, Home, Inbox, List } from "lucide-react";
 import type { Profile } from "@/lib/domain/types";
 import { displayName } from "@/lib/services/auth";
 import { DemoBanner } from "./DemoBanner";
+import { ThemeToggle } from "./ThemeToggle";
 
 export type ActiveNav =
   | "katalog"
@@ -25,16 +26,24 @@ interface AppShellProps {
 export function AppShell({ user, unreadCount, active, hero, children }: AppShellProps) {
   const name = displayName(user);
   const isDemo = user.email.endsWith("@demo.borrowmate.local");
+  const initials =
+    name
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((p) => p[0]?.toUpperCase() ?? "")
+      .join("") || "U";
 
   return (
     <>
-      <header className="on-dark sticky top-0 z-40 bg-pine-deep text-white shadow-md">
+      <header className="on-dark sticky top-0 z-40 border-b border-white/10 bg-pine-deep/85 text-white shadow-lg shadow-pine-deep/10 backdrop-blur-xl">
         <div className="container-page flex min-h-16 items-center gap-4 lg:gap-6">
           <Link
             href="/"
-            className="group flex min-h-11 items-center gap-2.5 rounded-lg font-serif text-xl font-bold text-white"
+            className="group flex min-h-11 items-center gap-2.5 rounded-xl font-serif text-xl font-bold tracking-tight text-white"
           >
-            <Box className="float-soft h-7 w-7 text-sage transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105" aria-hidden="true" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-gradient-to-br from-sage/30 to-lake/20 text-sage shadow-inner transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
+              <Box className="h-5 w-5" aria-hidden="true" />
+            </span>
             <span>BorrowMate</span>
           </Link>
 
@@ -81,17 +90,19 @@ export function AppShell({ user, unreadCount, active, hero, children }: AppShell
             )}
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
+          <div className="ml-auto flex shrink-0 items-center gap-2.5 lg:ml-0">
+            <ThemeToggle />
+
             <Link
               href="/notifikasi"
-              className="btn btn-sand relative w-11 px-0"
+              className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-all duration-200 hover:bg-white/20"
               aria-label={`Notifikasi${unreadCount ? `, ${unreadCount} belum dibaca` : ""}`}
               aria-current={active === "notifikasi" ? "page" : undefined}
             >
-              <Bell className="h-5 w-5" aria-hidden="true" />
+              <Bell className="h-4 w-4" aria-hidden="true" />
               {unreadCount > 0 && (
                 <span
-                  className="pulse-badge absolute -right-1.5 -top-1.5 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-pine bg-white px-1 text-xs font-bold text-pine"
+                  className="pulse-badge absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full border border-pine-deep bg-sand px-1 text-[11px] font-bold text-pine-deep shadow-xs"
                   aria-hidden="true"
                 >
                   {unreadCount > 9 ? "9+" : unreadCount}
@@ -101,12 +112,14 @@ export function AppShell({ user, unreadCount, active, hero, children }: AppShell
 
             <Link
               href="/profil"
-              className="btn btn-sand w-11 shrink-0 whitespace-nowrap px-0 xl:w-auto xl:px-5"
+              className="group flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/10 p-1 pr-1 xl:pr-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-white/20"
               aria-label={`Profil saya: ${name}`}
               aria-current={active === "profil" ? "page" : undefined}
             >
-              <User className="h-5 w-5" aria-hidden="true" />
-              <span className="hidden xl:inline">{name}</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sand font-serif text-xs font-bold text-pine-deep shadow-xs transition-transform duration-200 group-hover:scale-105">
+                {initials}
+              </span>
+              <span className="hidden max-w-[120px] truncate xl:inline">{name}</span>
             </Link>
           </div>
         </div>
@@ -116,34 +129,34 @@ export function AppShell({ user, unreadCount, active, hero, children }: AppShell
 
       {hero}
 
-      <main id="main" tabIndex={-1} className="container-page py-6 md:py-10">
+      <main id="main" tabIndex={-1} className="container-page relative z-10 py-6 md:py-10">
         {children}
       </main>
 
-      <footer className="on-dark relative mt-10 overflow-hidden border-t-4 border-sage/70 bg-pine-deep pb-24 pt-8 text-mist lg:pb-8">
-        <div className="container-page flex flex-col items-start justify-between gap-3 text-sm sm:flex-row sm:items-center">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-sage/40 bg-pine text-sage">
+      <footer className="on-dark relative z-10 mt-14 overflow-hidden border-t border-sage/25 bg-pine-deep pb-28 pt-8 text-mist lg:pb-8">
+        <div className="container-page flex flex-col items-start justify-between gap-4 text-sm sm:flex-row sm:items-center">
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-sage">
               <Box className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
               <p className="font-serif text-base font-bold text-white">BorrowMate</p>
-              <p className="text-xs text-mist/80">Sirkulasi barang antar mahasiswa kampus</p>
+              <p className="text-xs text-mist/75">Sirkulasi barang antar mahasiswa kampus</p>
             </div>
           </div>
-          <p className="rounded-full border border-sage/30 bg-pine/60 px-3.5 py-1 text-xs text-mist/90">
-            Pinjam &amp; pinjamkan dengan aman · Next.js + Supabase
+          <p className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-mist/90 backdrop-blur-xs">
+            Pinjam &amp; pinjamkan dengan aman · Kampus Terhubung
           </p>
         </div>
       </footer>
 
       <nav
         aria-label="Navigasi utama (layar kecil)"
-        className="on-dark fixed inset-x-0 bottom-0 z-40 border-t-2 border-sage bg-pine-deep lg:hidden"
+        className="on-dark fixed inset-x-3 bottom-3 z-40 rounded-2xl border border-white/15 bg-pine-deep/90 p-1 shadow-2xl shadow-pine-deep/30 backdrop-blur-xl lg:hidden"
       >
-        <div className="flex">
+        <div className="flex gap-1">
           <Link className="tab" href="/" aria-current={active === "katalog" ? "page" : undefined}>
-            <Home className="h-6 w-6" aria-hidden="true" />
+            <Home className="h-5 w-5" aria-hidden="true" />
             Katalog
           </Link>
           <Link
@@ -151,7 +164,7 @@ export function AppShell({ user, unreadCount, active, hero, children }: AppShell
             href="/barang-saya"
             aria-current={active === "barang" ? "page" : undefined}
           >
-            <Box className="h-6 w-6" aria-hidden="true" />
+            <Box className="h-5 w-5" aria-hidden="true" />
             Barang saya
           </Link>
           <Link
@@ -159,7 +172,7 @@ export function AppShell({ user, unreadCount, active, hero, children }: AppShell
             href="/permintaan-masuk"
             aria-current={active === "permintaan" ? "page" : undefined}
           >
-            <Inbox className="h-6 w-6" aria-hidden="true" />
+            <Inbox className="h-5 w-5" aria-hidden="true" />
             Permintaan
           </Link>
           <Link
@@ -167,7 +180,7 @@ export function AppShell({ user, unreadCount, active, hero, children }: AppShell
             href="/peminjaman"
             aria-current={active === "peminjaman" ? "page" : undefined}
           >
-            <List className="h-6 w-6" aria-hidden="true" />
+            <List className="h-5 w-5" aria-hidden="true" />
             Pinjaman
           </Link>
         </div>

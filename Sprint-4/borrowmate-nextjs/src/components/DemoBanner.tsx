@@ -20,10 +20,12 @@ export function DemoBanner() {
   }
 
   return (
-    <div className="border-b-2 border-pine-border bg-sand text-pine">
-      <div className="container-page flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+    <div className="border-b border-pine-border/30 bg-gradient-to-r from-sand/95 via-sand to-mist/90 text-pine backdrop-blur-sm">
+      <div className="container-page flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
         <p className="flex items-center gap-2 font-medium">
-          <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/80 text-pine shadow-2xs">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          </span>
           <span>
             Anda sedang memakai <strong>Akun Demo</strong>. Data akun ini otomatis dihapus saat
             keluar.
@@ -33,7 +35,7 @@ export function DemoBanner() {
           type="button"
           onClick={handleExitDemo}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-pine bg-white px-3 py-1 text-xs font-semibold text-pine hover:bg-mist"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-pine/25 bg-white/90 px-3.5 py-1 text-xs font-semibold text-pine shadow-2xs transition-all hover:bg-white hover:shadow-sm"
         >
           <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
           {loading ? "Menghapus..." : "Keluar & Hapus Demo"}
