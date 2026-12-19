@@ -25,7 +25,7 @@ Sesuai *Panduan Pengumpulan Final Project*, berikut daftar artefak Sprint 5 bese
 ## Tautan Penting (Lengkapi Sebelum Pengumpulan)
 
 - **Repository GitHub:** (https://github.com/RPLUNIT042026/RPL-KELOMPOK-4) 
-- **Tautan Deployment (Vercel):** `https://<nama-proyek>.vercel.app` *(isi setelah deploy selesai)*
+- **Tautan Deployment (Vercel):** https://rpl-kelompok-4-1-kcls2rh4n-kelompok-4-rpl.vercel.app/
 - **Tautan Figma (UI/UX):** `https://www.figma.com/...` *(isi dari Sprint 1 / pastikan dapat diakses dosen)*
 
 ---
