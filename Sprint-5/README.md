@@ -13,7 +13,7 @@ Sesuai *Panduan Pengumpulan Final Project*, berikut daftar artefak Sprint 5 bese
 | No | Deliverable | Status | Lokasi / Tautan |
 |----|-------------|--------|-----------------|
 | 1 | **Final Product Release** | Siap (Build Lulus) | Aplikasi di [`Sprint-4/borrowmate-nextjs`](../Sprint-4/borrowmate-nextjs) |
-| 2 | **Final Testing Report** | Selesai | [`Final-Testing-Report.md`](./Final-Testing-Report.md) |
+| 2 | **Final Testing Report** | Selesai | [`Final-Testing-Report.md`](./Blackbox-Testing-Report.md) |
 | 3 | **Bug Fixing Report** | Selesai | [`Bug-Fixing-Report.md`](./Bug-Fixing-Report.md) |
 | 4 | **Deployment (Tautan Aplikasi)** | Menunggu URL Live | Panduan deploy di [`Project-Documentation.md`](./Project-Documentation.md#5-panduan-deployment-vercel--supabase) |
 | 5 | **User Manual** | Selesai | [`User-Manual.md`](./User-Manual.md) |
