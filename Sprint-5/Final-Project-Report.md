@@ -210,44 +210,57 @@ Dokumentasi teknis lengkap (struktur folder, API endpoints, cara menjalankan lok
 ### 5.1 Testing Strategy
 Strategi pengujian BorrowMate menggabungkan dua pendekatan:
 1. **Automated Technical Verification:** Memastikan bebas error tipe TypeScript (`tsc --noEmit`), memverifikasi logika aturan domain state machine (`node --test tests/*.test.mjs`), dan memvalidasi kompilasi produksi (`next build`).
-2. **Black Box Testing (Manual / UAT):** Menguji seluruh fitur dari sisi pengguna akhir berdasarkan *input*, *skenario aksi*, dan *expected output* pada seluruh peran (Peminjam, Pemilik, Admin).
+2. **Black Box Testing (Equivalence Partitioning, Boundary Value Analysis, Negative Testing, Role-Based Access Testing):** Dilakukan pada 19 Desember 2026 terhadap aplikasi yang berjalan (`next build` → `next start`, PostgreSQL 16 + PostgREST 12.2.3 asli dengan RLS/RPC aktif, serta emulator lokal Auth & Storage) sebanyak **165 skenario** di seluruh peran (Peminjam, Pemilik, Admin).
 
 ### 5.2 Hasil Pengujian Otomatis (Sudah Dijalankan)
 | Pengujian | Perintah | Hasil | Keterangan |
 |---|---|---|---|
 | **Type Checking** | `npm run typecheck` | **PASS** (exit 0) | Seluruh kode TypeScript valid tanpa error. |
 | **Domain Unit Test** | `npm run test:domain` | **PASS** (2/2) | Lulus pengujian alur lengkap peminjaman dan aturan peran pembatalan/penolakan. |
-| **Production Build** | `npm run build` | **PASS** (exit 0) | 26/26 halaman, 19 API route handlers, dan middleware berhasil dikompilasi (8.8s). |
+| **Production Build** | `npm run build` | **PASS** (exit 0) | 26/26 halaman, 18 API route handlers + middleware berhasil dikompilasi. |
 
-### 5.3 Hasil Pengujian Black Box (Menunggu Pengujian Manual)
-> **Catatan:** Tabel berikut merupakan 18 skenario Black Box Testing (`BB-01` s.d. `BB-18`). Kolom **Hasil Aktual** dan **Status** akan diisi setelah pengujian manual pada aplikasi berjalan selesai dilakukan.
+### 5.3 Hasil Pengujian Black Box
+Pengujian dilakukan pada **19 Desember 2026** dengan total **165 skenario** (`162 PASS / 3 FAIL`, tingkat kelulusan **98.2%**). Rincian lengkap per skenario tersedia pada `Sprint-5/Final-Testing-Report.md`.
+
+**Ringkasan per Modul:**
+- **A. Autentikasi, Proteksi Rute & Profil:** 30/30 PASS
+- **B. Katalog & Manajemen Barang:** 33/33 PASS
+- **C. Pengajuan & Aturan Bisnis (BR-02 s.d. BR-05):** 25/25 PASS
+- **D. Transaksi, Ulasan & Notifikasi:** 41/44 PASS (3 FAIL pada `BB-13e2`, `BB-13e3`, `BB-15e`)
+- **E. Modul Admin:** 24/24 PASS
+- **F. Kedaluwarsa Otomatis (BR-06) & Navigasi:** 9/9 PASS
 
 | ID | Fitur | Skenario Pengujian | Hasil yang Diharapkan | Hasil Aktual & Status |
 |---|---|---|---|---|
-| BB-01 | Register (`/daftar`) | Daftar akun mahasiswa baru | Akun & profil tersimpan, masuk sistem | `[Menunggu Hasil Pengujian Manual]` |
-| BB-02 | Login (`/masuk`) | Login dengan NIM atau Email valid | Sesi aktif terbentuk, masuk beranda | `[Menunggu Hasil Pengujian Manual]` |
-| BB-03 | Login Negatif | Login password salah / akun nonaktif | Login ditolak dengan pesan error | `[Menunggu Hasil Pengujian Manual]` |
-| BB-04 | Mode Demo | Login menggunakan tombol Demo | Masuk sesi demo, DemoBanner tampil | `[Menunggu Hasil Pengujian Manual]` |
-| BB-05 | Profil (`/profil`) | Ubah data profil pengguna | Perubahan tersimpan permanen | `[Menunggu Hasil Pengujian Manual]` |
-| BB-06 | Katalog (`/`) | Pencarian & filter kategori/tersedia | Daftar barang sesuai filter | `[Menunggu Hasil Pengujian Manual]` |
-| BB-07 | Tambah Barang | Tambah barang + foto JPG/PNG ≤ 2 MB | Barang & foto tersimpan di katalog | `[Menunggu Hasil Pengujian Manual]` |
-| BB-08 | Validasi Upload | Unggah file non-gambar / > 2 MB | Ditolak dengan pesan validasi | `[Menunggu Hasil Pengujian Manual]` |
-| BB-09 | Ubah Barang | Edit detail & toggle sembunyikan | Barang terupdate / tersembunyi | `[Menunggu Hasil Pengujian Manual]` |
-| BB-10 | Cek Pemilik (BR-02) | Pemilik ajukan pinjam barang sendiri | Pengajuan ditolak sistem | `[Menunggu Hasil Pengujian Manual]` |
-| BB-11 | Validasi Tanggal (BR-03/04) | Tanggal kembali ≤ pinjam atau > 7 hari | Form/API menolak pengajuan | `[Menunggu Hasil Pengujian Manual]` |
-| BB-12 | Anti-Bentrok (BR-05) | Ajukan pada tanggal bentrok | Ditolak oleh RPC `create_borrow_request` | `[Menunggu Hasil Pengujian Manual]` |
-| BB-13 | Alur Penuh Transaksi | Setujui → Serah Terima → Kembali → Konfirmasi | Status berpindah hingga `selesai` | `[Menunggu Hasil Pengujian Manual]` |
-| BB-14 | Tolak / Batal | Tolak atau batalkan pengajuan | Status menjadi `ditolak` / `dibatalkan` | `[Menunggu Hasil Pengujian Manual]` |
-| BB-15 | Ulasan (BR-07) | Beri rating 1–5 bintang setelah `selesai` | Ulasan tersimpan di detail barang | `[Menunggu Hasil Pengujian Manual]` |
-| BB-16 | Notifikasi | Terima & tandai notifikasi dibaca | Badge belum dibaca berkurang | `[Menunggu Hasil Pengujian Manual]` |
-| BB-17 | Admin Kategori | CRUD kategori di `/admin-panel/kategori` | Kategori bertambah/terubah/terhapus | `[Menunggu Hasil Pengujian Manual]` |
-| BB-18 | Admin Moderasi | Toggle aktif user/barang | Status `is_active` berubah & berefek | `[Menunggu Hasil Pengujian Manual]` |
+| BB-01 | Register (`/daftar`) | Daftar akun mahasiswa baru, duplikat NIM/email, validasi field & batas password | Akun & profil tersimpan; input invalid/duplikat ditolak (HTTP 400) | **PASS (8/8)** — Registrasi valid HTTP 200; duplikat/invalid ditolak HTTP 400 sesuai pesan. |
+| BB-02 | Login (`/masuk`) | Login dengan NIM atau Email (case-insensitive) valid | Sesi aktif terbentuk, masuk beranda `/` | **PASS (3/3)** — Login NIM/email HTTP 200, cookie sesi aktif, `GET /` HTTP 200. |
+| BB-03 | Login Negatif & Proteksi | Password salah, akun nonaktif, injeksi, akses tanpa login | Login ditolak (401/403); akses terproteksi dialihkan/ditolak | **PASS (13/13)** — Password salah 401, akun nonaktif 403, API tanpa sesi 401, halaman 307 ke `/masuk`. |
+| BB-04 | Mode Demo | Login & keluar menggunakan tombol Mode Demo | Masuk sesi demo (`bm_demo`), keluar menghapus akun demo | **PASS (2/2)** — Banner demo tampil; setelah keluar akun demo terhapus dari DB (`1 → 0`). |
+| BB-05 | Profil (`/profil`) | Ubah nama/HP/email, validasi kosong & duplikat email | Perubahan tersimpan permanen; duplikat email ditolak | **PASS (4/4)** — Perubahan tampil setelah refresh; login dengan email baru berhasil (HTTP 200). |
+| BB-06 | Katalog (`/`) | Pencarian kata kunci (judul/deskripsi), filter kategori, karakter khusus | Daftar barang sesuai filter; input khusus aman (HTTP 200) | **PASS (7/7)** — Pencarian & filter kategori akurat; tidak ada error 500 pada input khusus. |
+| BB-07 | Tambah Barang | Tambah barang + foto JPG/PNG valid, multi-foto, XSS pada judul | Barang & foto tersimpan, URL foto publik 200, teks ter-escape | **PASS (5/5)** — Barang & foto tersimpan di DB/Storage; tag `<script>` ter-escape di HTML. |
+| BB-08 | Validasi Upload | Unggah PDF/TXT/GIF, > 2 MB, file palsu (*magic bytes*), field kosong | Ditolak HTTP 400 dengan pesan validasi; batas tepat 2 MB diterima | **PASS (10/10)** — File 2.097.152 B diterima (200); +1 B & *magic bytes* palsu ditolak (400). |
+| BB-09 | Ubah & Hapus Barang | Edit detail, toggle sembunyikan, hapus barang, uji akses pihak lain | Pemilik bisa ubah/toggle/hapus; pihak lain ditolak (HTTP 404) | **PASS (11/11)** — Semua mutasi pemilik sukses; akses pengguna lain ditolak 404. |
+| BB-10 | Cek Pemilik (BR-02) | Pemilik ajukan pinjam barang sendiri & cek tombol detail barang | Pengajuan ditolak (HTTP 400); tombol Ajukan tidak tampil | **PASS (2/2)** — API menolak HTTP 400; halaman detail menampilkan tombol *Ubah barang ini*. |
+| BB-11 | Validasi Tanggal (BR-03/04) | Tanggal kembali ≤ pinjam, masa lalu, > 7 hari, tujuan kosong | Form/API menolak (HTTP 400); durasi 1–7 hari diterima (200) | **PASS (12/12)** — Durasi 1 hari & 7 hari diterima (200); 8 hari & tanggal lampau ditolak (400). |
+| BB-12 | Anti-Bentrok (BR-05) | Ajukan beririsan, persis sama, batas hari, dan *race condition* | Ditolak HTTP 409; persetujuan paralel hanya 1 yang berhasil | **PASS (11/11)** — Jadwal bentrok ditolak 409; uji paralel `[200, 400]` dengan 1 disetujui. |
+| BB-13 | Alur Penuh Transaksi | Setujui → Serah Terima → Kembali → Konfirmasi + status ketersediaan | Status berpindah hingga `selesai` & label ketersediaan akurat | **PARTIAL (10/12)** — State machine & riwayat PASS; **2 FAIL** (`BB-13e2`, `BB-13e3`, Temuan **F-01**). |
+| BB-14 | Tolak / Batal & State Machine | Tolak, batalkan pengajuan, uji lompat status & akses pihak ketiga | Status `ditolak`/`dibatalkan` final; aksi ilegal ditolak (400) | **PASS (14/14)** — Pembatalan membebaskan jadwal; seluruh aksi ilegal/peran ditolak HTTP 400. |
+| BB-15 | Ulasan (BR-07) | Beri rating 1–5 bintang setelah `selesai`, validasi rating, cek tampilan | Ulasan tersimpan & tampil di profil/detail barang | **PARTIAL (11/12)** — Simpan & tampil di `/profil` PASS; **1 FAIL** (`BB-15e`, Temuan **F-03**). |
+| BB-16 | Notifikasi | Terima notifikasi transaksi, tandai baca satu/semua, isolasi antar user | Notifikasi muncul; badge belum dibaca berkurang menjadi 0 | **PASS (6/6)** — Notifikasi akurat (`10 → 9 → 0`); akses milik pengguna lain ditolak 404. |
+| BB-17 | Admin Dashboard & Kategori | Proteksi non-admin, statistik dashboard, CRUD kategori | Non-admin ditolak (403); statistik & CRUD kategori sesuai DB | **PASS (14/14)** — API non-admin 403; kategori terpakai dilindungi (400). |
+| BB-18 | Admin Moderasi & Cron/Navigasi | Toggle aktif user/barang, cron `expire-requests` (BR-06), navigasi | Status `is_active` berefek; pengajuan > 2 hari kedaluwarsa | **PASS (19/19)** — Moderasi user/barang (10/10), cron BR-06 (4/4), navigasi & logout (5/5) PASS. |
 
 ### 5.4 Bug Fixing
 Selama fase Sprint 4 menuju Sprint 5, perbaikan yang dilakukan tercatat pada `Sprint-5/Bug-Fixing-Report.md`:
 1. **BUG-01 (Resolved):** Normalisasi nama folder dynamic route dari `%5Bid%5D` menjadi `[id]` agar kompatibel lintas sistem operasi dan deployment.
 2. **BUG-02 (Resolved):** Verifikasi *type safety* dan kompilasi komponen UI baru (`Hero3DCanvas`, `OnboardingGuide`, `ThemeToggle`, `Tilt3DCard`, `ToastProvider`) hingga `npm run build` lulus.
 3. **BUG-03 (Resolved):** Pencegahan *race condition* bentrok jadwal menggunakan PostgreSQL RPC atomik (`SELECT ... FOR UPDATE`).
+4. **BUG-04 (Open — Tooling):** Konfigurasi ESLint non-interaktif untuk `npm run lint` dicatat sebagai tindak lanjut opsional CI/CD.
+5. **Temuan Baru Black Box Testing (19 Desember 2026):**
+   - **F-01 (Open — Medium):** Status *"Sedang dipinjam"* & filter *"Hanya tersedia"* (`BB-13e2`, `BB-13e3`) tidak akurat bagi pengguna yang tidak terlibat transaksi akibat kebijakan RLS pada tabel `transactions`. Disarankan menghitung `on_loan` via `service_role` atau RPC `SECURITY DEFINER`.
+   - **F-02 (Open — Low / Catatan):** Pengalihan non-admin (`/admin-panel*`) dan halaman transaksi orang lain mengirim HTTP 200 (tanpa kebocoran data) karena streaming `loading.tsx`.
+   - **F-03 (Open — Low):** Ulasan tampil di `/profil` namun belum ditampilkan di `/barang/[id]` (`BB-15e`); perlu sinkronisasi dokumentasi atau UI.
 4. **BUG-04 (Open - Tooling):** Konfigurasi ESLint non-interaktif untuk `npm run lint` dicatat sebagai tindak lanjut opsional CI/CD.
 
 ### 5.5 Evaluasi Pengguna

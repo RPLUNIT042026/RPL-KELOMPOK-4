@@ -16,6 +16,16 @@
 
 ---
 
+## Temuan Pengujian Black Box (19 Desember 2026)
+
+| ID | Kategori | Deskripsi Masalah | Penyebab | Saran Perbaikan | Status |
+|----|----------|-------------------|----------|-----------------|--------|
+| **F-01** | Katalog & RLS (`BB-13e2`, `BB-13e3`) | Label *"Sedang dipinjam"* & filter *"Hanya tersedia"* tidak akurat bagi pengguna yang tidak terlibat transaksi (tetap terlihat tersedia). | `getCatalogData` & `getItemDetail` membaca `transactions` dengan klien pengguna, sedangkan RLS `transactions_select_involved_or_admin` membatasi baris hanya untuk pihak terkait/admin. | Hitung status `on_loan` melalui `service_role` (khusus `item_id`) atau view/RPC `SECURITY DEFINER`. | **Open (Medium)** |
+| **F-02** | Routing / HTTP Status (`BB-13b`, `BB-17a`) | Pengalihan non-admin (`/admin-panel*`) dan halaman transaksi orang lain (`/transaksi/[id]`) dikirim dengan HTTP 200 (tidak ada kebocoran data). | Adanya `src/app/loading.tsx` menyebabkan streaming sehingga `redirect()`/`notFound()` berjalan setelah header HTTP 200 terkirim. | Cek peran/kepemilikan di `middleware.ts` atau `layout.tsx`, atau pindahkan `loading.tsx` ke level segmen tertentu. | **Open (Low / Catatan)** |
+| **F-03** | Sinkronisasi Dokumen & UI (`BB-15e`) | Ulasan tersimpan dan tampil di `/profil`, namun tidak tampil di halaman detail barang `/barang/[id]`. | Ketidaksinkronan antara `User-Manual.md`/`Final-Testing-Report.md` (menyebut ulasan di detail barang) dan implementasi UI (mengacu mockup M03 di `/profil`). | Samakan dokumentasi dengan perilaku aplikasi (`/profil`), atau tambahkan daftar ulasan pemilik pada `/barang/[id]`. | **Open (Low)** |
+
+---
+
 ## Bukti Verifikasi Setelah Perbaikan
 
 1. `npm run typecheck` → **Exit code 0** (tidak ada error TypeScript).
